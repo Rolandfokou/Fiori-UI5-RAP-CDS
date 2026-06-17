@@ -7,7 +7,8 @@
 |**Generation Platform**<br>Visual Studio Code|
 |**Template Used**<br>Basic V2|
 |**Service Type**<br>SAP System (ABAP On-Premise)|
-|**Service URL**<br>https://aadevapdap00.domain.local:44300/sap/opu/odata/sap/ZID_DOC_AN_SRV|
+|**Service URL**<br># https://your-sap-system.domain.local:44300/sap/opu/odata/sap/ZID_DOC_AN_SRV
+
 |**Module Name**<br>project4|
 |**Application Title**<br>Extracted Data|
 |**Namespace**<br>|
