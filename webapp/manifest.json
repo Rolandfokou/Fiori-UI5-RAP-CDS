@@ -1,0 +1,167 @@
+{
+    "_version": "1.37.0",
+    "sap.app": {
+        "id": "project4",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "Document Review",
+        "description": "An application to review documents",
+        "dataSources": {
+            "ZUI_MACCTX_V4": {
+                "uri": "/sap/opu/odata4/sap/zui_macctx_list_v4_o4/srvd/sap/zui_macctx_list_v4/0001/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "4.0",
+                    "annotations": [
+                        "annotation"
+                    ]
+                }
+            },
+            "ZUI_MACCTX_PUSH_V4": {
+                "uri": "/sap/opu/odata4/sap/zui_macctx_push_v4_o4/srvd/sap/zui_macctx_push_v4/0001/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "4.0",
+                    "localUri": "localService/ZUI_MACCTX_PUSH_V4/metadata.xml"
+                }
+            },
+            "ZUI_MACCTX_VIEWER_V4": {
+                "uri": "/sap/opu/odata4/sap/zui_macctx_viewer_v4_o4/srvd/sap/zui_macctx_viewer_v4/0001/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "4.0"
+                }
+            },
+            "annotation": {
+                "type": "ODataAnnotation",
+                "uri": "annotations/annotation.xml",
+                "settings": {
+                    "localUri": "annotations/annotation.xml"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        },
+        "fullWidth": true
+    },
+    "sap.ui5": {
+        "config": {
+            "formatLocale": "de"
+        },
+        "flexEnabled": true,
+        "dependencies": {
+            "minUI5Version": "1.96.34",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ui.comp": {},
+                "sap.ui.table": {},
+                "sap.f": {},
+                "sap.ui.layout": {},
+                "sap.ui.generic.app": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "": {
+                "dataSource": "ZUI_MACCTX_V4",
+                "preload": true,
+                "settings": {
+                    "synchronizationMode": "None",
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "earlyRequests": true
+                }
+            },
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "project4.i18n.i18n"
+                }
+            },
+            "ZUI_MACCTX_PUSH_V4": {
+                "dataSource": "ZUI_MACCTX_PUSH_V4",
+                "settings": {
+                    "synchronizationMode": "None",
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "earlyRequests": true,
+                    "updateGroupId": "updateGroup"
+                }
+            },
+            "ZDOC_VIEWER_V4": {
+                "dataSource": "ZUI_MACCTX_VIEWER_V4",
+                "settings": {
+                    "synchronizationMode": "None",
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "groupId": "$auto"
+                }
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "project4.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "RouteView1",
+                    "pattern": ":?query:",
+                    "target": [
+                        "TargetView1"
+                    ]
+                },
+                {
+                    "name": "RouteDetail",
+                    "pattern": "detail/{anmerkungsId}",
+                    "target": [
+                        "TargetDetail"
+                    ]
+                }
+            ],
+            "targets": {
+                "TargetView1": {
+                    "viewType": "XML",
+                    "viewName": "View1",
+                    "viewId": "View1"
+                },
+                "TargetDetail": {
+                    "viewType": "XML",
+                    "viewName": "Detail",
+                    "viewId": "Detail"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "project4.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        }
+    }
+}

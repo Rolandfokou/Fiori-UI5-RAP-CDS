@@ -1,0 +1,223 @@
+<mvc:View
+    controllerName="project4.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page
+        id="detailPage"
+        title="{i18n>detailPageTitle} {ZUI_MACCTX_PUSH_V4>EntryId}"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <footer>
+            <Toolbar>
+                <Button
+                    id="messagePopoverBtn"
+                    icon="sap-icon://message-popup"
+                    type="Emphasized"
+                    text="{= ${message>/}.length }"
+                    press="handleMessagePopoverPress"
+                    visible="{= ${message>/}.length > 0 }"/>
+                <ToolbarSpacer/>
+                <Button
+                    text="{i18n>saveButtonText}"
+                    type="Emphasized"
+                    press=".onSave"
+                    enabled="{view>/isEditable}"/>
+            </Toolbar>
+        </footer>
+
+        <content>
+            <l:Splitter id="detailSplitter" orientation="Horizontal">
+                <l:contentAreas>
+                    <ScrollContainer
+                        height="100%"
+                        width="100%"
+                        vertical="true"
+                        horizontal="false">
+                        <layoutData>
+                            <l:SplitterLayoutData size="650px" minSize="655"/>
+                        </layoutData>
+
+                        <f:SimpleForm
+                            id="detailForm"
+                            editable="true"
+                            class="sapUiResponsiveMargin"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4"
+                            labelSpanL="4"
+                            labelSpanM="4"
+                            labelSpanS="12"
+                            adjustLabelSpan="false"
+                            emptySpanXL="0"
+                            emptySpanL="0"
+                            emptySpanM="0"
+                            emptySpanS="0"
+                            columnsXL="1"
+                            columnsL="1"
+                            columnsM="1"
+                            singleContainerFullSize="false">
+
+                            <f:content>
+                                <core:Title text="{i18n>groupBasicInfo}" />
+
+                                <Label text="{i18n>columnInvoiceId}" required="true" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>InvoiceId}"
+                                        editable="{view>/isEditable}"/>
+                                </VBox>
+
+                                <Label text="{i18n>columnDateIssue}" required="true" />
+                                <VBox width="75%">
+                                    <DatePicker
+                                        value="{
+                                            path: 'ZUI_MACCTX_PUSH_V4>DateIssue',
+                                            type: 'sap.ui.model.odata.type.String',
+                                            constraints: {
+                                                maxLength: 8
+                                            }
+                                        }"
+                                        displayFormat="dd.MM.yyyy"
+                                        valueFormat="yyyyMMdd"
+                                        editable="{view>/isEditable}"
+                                        change=".onDateChange"/>
+                                </VBox>
+
+                                <Label text="{i18n>columnOrderId}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>OrderId}"
+                                        editable="{view>/isEditable}"/>
+                                </VBox>
+
+                                <core:Title text="{i18n>groupCreditor}" />
+
+                                <Label text="{i18n>columnSenderVat}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>Sender_Vat}"
+                                        editable="{view>/isEditable}"/>
+                                </VBox>
+
+                                <Label text="{i18n>columniban}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>Iban}"
+                                        editable="{view>/isEditable}"/>
+                                </VBox>
+
+                                <Label text="{i18n>columnAccountNum}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>Account_Num}"
+                                        editable="{view>/isEditable}"/>
+                                </VBox>
+
+                                <core:Title text="{i18n>groupAmountAndTax}" />
+
+                                <Label text="{i18n>columnAmountDue}" required="true" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{
+                                            path: 'ZUI_MACCTX_PUSH_V4>Amount_Due',
+                                            type: 'sap.ui.model.odata.type.Decimal',
+                                            formatOptions: {
+                                                minFractionDigits: 2,
+                                                maxFractionDigits: 2,
+                                                groupingEnabled: true
+                                            }
+                                        }"
+                                        placeholder="xx.xxx,xx"
+                                        editable="{view>/isEditable}"
+                                        liveChange=".onAmountLiveChange"
+                                        change=".onAmountChange"/>
+                                </VBox>
+
+                                <Label text="{i18n>columnCurrency}" required="true" />
+                                <VBox width="75%">
+                                    <Select
+                                        selectedKey="{ZUI_MACCTX_PUSH_V4>Currency}"
+                                        items="{currencies>/items}"
+                                        enabled="{view>/isEditable}">
+                                        <core:Item key="{currencies>key}" text="{currencies>text}" />
+                                    </Select>
+                                </VBox>
+
+                                <Label text="{i18n>columnTaxRate}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{
+                                            path: 'ZUI_MACCTX_PUSH_V4>Tax_Rate',
+                                            type: 'sap.ui.model.odata.type.Decimal',
+                                            formatOptions: {
+                                                minFractionDigits: 2,
+                                                maxFractionDigits: 2,
+                                                groupingEnabled: false
+                                            }
+                                        }"
+                                        placeholder="xx,xx"
+                                        description="%"
+                                        editable="{view>/isEditable}"
+                                        liveChange=".onTaxRateLiveChange"
+                                        change=".onTaxRateChange"/>
+                                </VBox>
+
+                                <Label text="{i18n>columnTotalTax}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{
+                                            path: 'ZUI_MACCTX_PUSH_V4>Total_Tax',
+                                            type: 'sap.ui.model.odata.type.Decimal',
+                                            formatOptions: {
+                                                minFractionDigits: 2,
+                                                maxFractionDigits: 2,
+                                                groupingEnabled: true
+                                            }
+                                        }"
+                                        placeholder="xx.xxx,xx"
+                                        editable="{view>/isEditable}"
+                                        liveChange=".onTotalTaxLiveChange"
+                                        change=".onTotalTaxChange"/>
+                                </VBox>
+
+                                <Label text="{i18n>columnDokumtyp}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>Doc_Type}"
+                                        editable="false"/>
+                                </VBox>
+
+                                <core:Title text="{i18n>supplierDetailsTitle}" />
+
+                                <Label text="{i18n>Suppliernummer}" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>SupplierNummer}"
+                                        editable="false"/>
+                                </VBox>
+
+                                <Label text="Suppliername" />
+                                <VBox width="75%">
+                                    <Input
+                                        value="{ZUI_MACCTX_PUSH_V4>SupplierName}"
+                                        editable="false"/>
+                                </VBox>
+                            </f:content>
+                        </f:SimpleForm>
+                    </ScrollContainer>
+
+                    <core:HTML
+                        id="pdfFrame"
+                        content='&lt;iframe src="{view>/pdfSource}" style="width: 100%; height: 100%; border: none;"&gt;&lt;/iframe&gt;'>
+                        <core:layoutData>
+                            <l:SplitterLayoutData size="auto" minSize="400"/>
+                        </core:layoutData>
+                    </core:HTML>
+                </l:contentAreas>
+            </l:Splitter>
+        </content>
+    </Page>
+</mvc:View>

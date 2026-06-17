@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="project4.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar">
+
+    <f:DynamicPage id="page" headerExpanded="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Document Review" />
+                </f:heading>
+
+                <f:expandedContent>
+                    <IconTabBar
+                        id="iconTabBar"
+                        select=".onFilterSelect"
+                        headerMode="Inline"
+                        class="sapUiNoContentPadding"
+                        selectedKey="All">
+                        <items>
+                            <IconTabFilter text="Alle" key="All" />
+                            <IconTabFilter text="Vorerfasst" key="Vorerfasst" />
+                            <IconTabFilter text="Offen" key="Open" />
+                            <IconTabFilter text="Fehler" key="Error" />
+                        </items>
+                    </IconTabBar>
+                </f:expandedContent>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <fb:FilterBar id="filterbar" search=".onSearch" useToolbar="false">
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem name="ID" label="AnmerkungsID" groupName="G1" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input id="filterID" placeholder="Enter a ID..." />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <Table
+                id="table"
+                items="{path: '/AnnotationList'}"
+                growing="true"
+                growingThreshold="20">
+                <columns>
+                    <Column><Text text="AnmerkungsID" /></Column>
+                    <Column><Text text="Dateiname" /></Column>
+                    <Column><Text text="DokumentStatus" /></Column>
+                    <Column><Text text="Lieferant" /></Column>
+                    <Column><Text text="Vorerfassungsnummer" /></Column>
+                    <Column><Text text="Status" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem type="Navigation" press=".onAnmerkungsPress">
+                        <cells>
+                            <Text text="{AnmerkungsID}" />
+                            <Text text="{Dateiname}" />
+                            <Text text="{DocumentStatus}" />
+                            <Text text="{Suppliernummer}" />
+                            <Text text="{Rechnungsnummersap}" />
+                            <ObjectStatus
+                                text="{Status}"
+                                state="{path: 'DocumentStatus', formatter: '.formatStatusState'}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

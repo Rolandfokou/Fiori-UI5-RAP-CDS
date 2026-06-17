@@ -1,0 +1,37 @@
+# Node & Build
+node_modules/
+dist/
+resources/
+
+# SAP MTA Build
+.scp/
+Makefile*.mta
+mta_archives/
+mta-*/
+.*_mta_build_tmp/
+
+# Environnement & Secrets
+.env
+env.PNG/
+
+# Configs sensibles SAP (deploy & local)
+ui5-deploy.yaml
+ui5-local.yaml
+ui5-local-apd.yaml
+ui5-mock.yaml
+
+# Certificats entreprise
+*.crt
+*.pem
+*.key
+
+# Archives
+archive.zip
+
+# VS Code
+*.code-workspace
+.code-workspace.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
